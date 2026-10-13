@@ -739,7 +739,7 @@ service-header
 }
 
 .service-image img {
-  height: 200px;
+  height: 400px;
   width: 100%;
   object-fit: cover;
   border-radius: 10px;
@@ -803,18 +803,18 @@ service-header
 
 .contain h2 {
   font-size: clamp(32px, 6vw, 73px);
-  max-width: 100%;
-  color: rgba(255, 255, 255, 0.953);
+  width: 100%;
+  /* color: rgba(255, 255, 255, 0.953); */
   line-height: 1;
   margin-top: 0.5rem;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
   margin-bottom: 1rem;
-  text-align: center;
+  text-align: center; 
 }
 
 .contain h3 {
   font-size: clamp(18px, 3vw, 32px);
-  max-width: 90%;
+  max-width: 100%;
   color: rgba(255, 255, 255, 0.809);
   line-height: 1.3;
   margin: 0.5rem auto 1rem;
@@ -1079,7 +1079,6 @@ service-header
 }
 
 .contact-form {
-  background: var(--cta-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: clamp(1.5rem, 3vw, 2rem);
@@ -1310,7 +1309,7 @@ service-header
   }
 
   .hero {
-    min-height: 85vh;
+    min-height: 85vh;in
   }
 
   .hero-copy .eyebrow {
@@ -1515,7 +1514,8 @@ service-header
   /* The sitewide mobile rule stretches every .btn to 100% width — fine
      for the homepage hero's two stacked buttons, wrong here where this
      is the only CTA and it should stay a normal-sized pill. */
-  .pod-hero .btn {
+  .pod-hero .btn,
+  .playlist-intro .btn {
     width: auto;
   }
 }
@@ -1575,6 +1575,59 @@ service-header
   }
 }
 
+
+
+/* ================================
+   PLAYLIST INTRO: image left, text right (stacks on mobile)
+   ================================ */
+.playlist-intro {
+  padding: var(--section-pad) 0;
+  background: var(--bg-alt);
+}
+
+.playlist-intro .wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.playlist-intro img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.15);
+}
+
+.playlist-intro h2 {
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  color: var(--ink);
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+
+.playlist-intro h3 {
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 600;
+  color: var(--green-dark);
+  margin-bottom: 1rem;
+}
+
+.playlist-intro p {
+  max-width: 52ch;
+  color: var(--ink-soft);
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  .playlist-intro .wrap {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 /* ================================
    NEW EPISODES
    ================================ */
@@ -1603,8 +1656,10 @@ service-header
 }
 
 .podcast-station {
-  background-color: #1e2029;
+  background-color: var(--cta-ink);
   padding: 60px 20px 80px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
 }
 
 .grid-container {

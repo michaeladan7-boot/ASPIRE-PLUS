@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
         body: encodeForm(payload),
       })
         .then(() => {
-          showMessage("Thanks — your message is in. We'll get back to you within 24 hours.", 'success');
+          showMessage("Thanks, your message is in. We'll get back to you within 24 hours.", 'success');
           contactForm.reset();
         })
         .catch(() => {
@@ -162,12 +162,12 @@ document.addEventListener('DOMContentLoaded', () => {
      markup for each track row is generated from it, so nothing on
      the page needs to be hand-duplicated when the playlist grows. */
   const playlistTracks = [
-    { title: 'Episode 12 — Building High-Performing Teams from Day One', src: '' },
-    { title: 'Episode 11 — The Real Cost of a Bad Hire', src: '' },
-    { title: 'Episode 10 — Coaching Managers Who Avoid Conflict', src: '' },
-    { title: 'Episode 09 — What Fresh Graduates Wish They Knew', src: '' },
-    { title: 'Episode 08 — Pay Structures That Retain Talent', src: '' },
-    { title: 'Episode 07 — Onboarding Without the Overwhelm', src: '' },
+    { title: 'Episode 12: Building High-Performing Teams from Day One', src: '' },
+    { title: 'Episode 11: The Real Cost of a Bad Hire', src: '' },
+    { title: 'Episode 10: Coaching Managers Who Avoid Conflict', src: '' },
+    { title: 'Episode 09: What Fresh Graduates Wish They Knew', src: '' },
+    { title: 'Episode 08: Pay Structures That Retain Talent', src: '' },
+    { title: 'Episode 07: Onboarding Without the Overwhelm', src: '' },
   ];
 
   const playlistContainer = document.getElementById('playlist-cards');
