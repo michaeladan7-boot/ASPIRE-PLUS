@@ -1,166 +1,148 @@
 /* ================================================================
-   Aspire Plus — script.js
-   Shared across every page. Every feature below checks that its
-   target elements exist before doing anything, so this one file is
-   safe to include on every page even if a page doesn't have (say)
-   a contact form.
+   Aspire Plus — script.js (shared by every page)
+   Every feature checks that its elements exist first, so this one
+   file is safe to include everywhere.
    ================================================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  /* ---------- 1. Mobile nav toggle (hamburger) ---------- */
+  /* ---------- 1. Header: shadow once the page is scrolled ---------- */
+  const header = document.getElementById('site-header');
+  const toTop = document.getElementById('to-top');
+
+  const onScroll = () => {
+    const y = window.scrollY || document.documentElement.scrollTop;
+    if (header) header.classList.toggle('scrolled', y > 8);
+    if (toTop) toTop.classList.toggle('show', y > 700);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  if (toTop) {
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
+  /* ---------- 2. Mobile nav (off-canvas panel) ---------- */
   const navToggle = document.getElementById('nav-toggle');
   const navLinks = document.getElementById('nav-links');
 
   if (navToggle && navLinks) {
     const overlay = document.createElement('div');
-    overlay.classList.add('nav-overlay');
+    overlay.className = 'nav-overlay';
     document.body.appendChild(overlay);
 
-    const openMenu = () => {
-      navLinks.classList.add('open');
-      navToggle.classList.add('open');
-      overlay.classList.add('open');
-      navToggle.setAttribute('aria-expanded', 'true');
-      document.body.style.overflow = 'hidden';
+    const setMenu = (open) => {
+      navLinks.classList.toggle('open', open);
+      navToggle.classList.toggle('open', open);
+      overlay.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
     };
 
-    const closeMenu = () => {
-      navLinks.classList.remove('open');
-      navToggle.classList.remove('open');
-      overlay.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-    };
+    navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+    overlay.addEventListener('click', () => setMenu(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 900) setMenu(false); });
 
-    navToggle.addEventListener('click', () => {
-      navLinks.classList.contains('open') ? closeMenu() : openMenu();
-    });
-
-    overlay.addEventListener('click', closeMenu);
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeMenu();
-    });
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 900) closeMenu();
-    });
-
-    // Close the mobile menu when a plain link (not the dropdown toggle) is tapped
-    navLinks.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', closeMenu);
-    });
+    // Close the panel when a real link is tapped (not the Services toggle)
+    navLinks.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
   }
 
-  /* ---------- 2. "Services" dropdown ---------- */
+  /* ---------- 3. Services dropdown ---------- */
+  const dropdown = document.querySelector('.nav-dropdown');
   const dropdownToggle = document.querySelector('.dropdown-toggle');
-  const navDropdown = document.querySelector('.nav-dropdown');
 
-  if (dropdownToggle && navDropdown) {
+  if (dropdown && dropdownToggle) {
+    const setDropdown = (open) => {
+      dropdown.classList.toggle('open', open);
+      dropdownToggle.setAttribute('aria-expanded', String(open));
+    };
+
     dropdownToggle.addEventListener('click', (e) => {
       e.preventDefault();
-      const isOpen = navDropdown.classList.toggle('open');
-      dropdownToggle.setAttribute('aria-expanded', isOpen);
+      setDropdown(!dropdown.classList.contains('open'));
     });
 
-    // Close the dropdown if the user clicks anywhere else on the page
-    document.addEventListener('click', (e) => {
-      if (!navDropdown.contains(e.target)) {
-        navDropdown.classList.remove('open');
-        dropdownToggle.setAttribute('aria-expanded', 'false');
-      }
+    document.addEventListener('click', (e) => { if (!dropdown.contains(e.target)) setDropdown(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { setDropdown(false); }
     });
   }
 
-  /* ---------- 3. Fade-in on scroll (repeats every time, both directions) ---------- */
-  try {
-    const revealTargets = document.querySelectorAll('.scroll-fade');
+  /* ---------- 4. Reveal on scroll (once, with a light stagger) ---------- */
+  const revealEls = Array.from(document.querySelectorAll('.reveal'));
 
-    if ('IntersectionObserver' in window && revealTargets.length) {
-      const revealObserver = new IntersectionObserver((entries) => {
+  if (revealEls.length) {
+    // stagger siblings that sit in the same grid/list
+    revealEls.forEach((el) => {
+      const siblings = Array.from(el.parentElement.children).filter((c) => c.classList.contains('reveal'));
+      const i = siblings.indexOf(el);
+      if (i > 0) el.style.setProperty('--d', `${Math.min(i, 5) * 90}ms`);
+    });
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          // toggle instead of one-time add: fades back out when the
-          // element scrolls out of view, and fades in again on re-entry
-          entry.target.classList.toggle('appear', entry.isIntersecting);
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
         });
-      }, { threshold: 0.15 });
-
-      revealTargets.forEach((el) => revealObserver.observe(el));
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach((el) => io.observe(el));
     } else {
-      // No IntersectionObserver support — just show everything, no animation
-      revealTargets.forEach((el) => el.classList.add('appear'));
+      revealEls.forEach((el) => el.classList.add('is-visible'));
     }
-  } catch (err) {
-    // If anything above throws, make sure content is still visible
-    document.querySelectorAll('.scroll-fade').forEach((el) => el.classList.add('appear'));
-    console.error('Reveal-on-scroll failed, showing content directly:', err);
   }
 
-  /* ---------- 4. Footer year ---------- */
+  /* ---------- 5. Footer year ---------- */
   const yearEl = document.getElementById('year');
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---------- 5. Contact form backend (Netlify Forms) ---------- */
-  // Works for both the homepage's #contact section and the standalone
-  // contact.html page — each has at most one form with this id.
-  const contactForm = document.getElementById('contact-form');
+  /* ---------- 6. Contact form (Netlify Forms) ---------- */
+  const form = document.getElementById('contact-form');
 
-  if (contactForm) {
+  if (form) {
     const submitBtn = document.getElementById('submit-btn');
     const messageEl = document.getElementById('form-message');
+    const btnHTML = submitBtn ? submitBtn.innerHTML : '';
 
-    const encodeForm = (data) =>
-      Object.keys(data)
-        .map((key) => encodeURIComponent(key) + '=' + encodeURIComponent(data[key]))
-        .join('&');
-
-    const showMessage = (text, type) => {
+    const show = (text, type) => {
       if (!messageEl) return;
       messageEl.textContent = text;
-      messageEl.className = 'form-message ' + type;
+      messageEl.className = 'form-message ' + (type || '');
     };
 
-    contactForm.addEventListener('submit', (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
+      const body = new URLSearchParams(new FormData(form)).toString();
 
-      const formData = new FormData(contactForm);
-      const payload = {};
-      formData.forEach((value, key) => { payload[key] = value; });
-
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending...';
-      }
-      showMessage('', '');
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
+      show('', '');
 
       fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: encodeForm(payload),
+        body,
       })
-        .then(() => {
-          showMessage("Thanks, your message is in. We'll get back to you within 24 hours.", 'success');
-          contactForm.reset();
+        .then((res) => {
+          if (!res.ok) throw new Error('Request failed: ' + res.status);
+          show("Thank you, your message is in. We'll get back to you within 24 hours.", 'success');
+          form.reset();
         })
         .catch(() => {
-          showMessage('Something went wrong sending that. Please try again or email us directly.', 'error');
+          show('Something went wrong sending that. Please try again or email info@aspire-plus.com.', 'error');
         })
         .finally(() => {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Send Message';
-          }
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = btnHTML; }
         });
     });
   }
 
-  /* ---------- 6. Podcast playlist (data-driven track list) ----------
-     Add a new episode by adding one object to this array — the
-     markup for each track row is generated from it, so nothing on
-     the page needs to be hand-duplicated when the playlist grows. */
+  /* ---------- 7. Podcast playlist (data-driven) ----------
+     Add an episode by adding one object here. Set `src` to the audio
+     file (e.g. 'audio/episode-12.mp3') and the player appears; until
+     then the row shows an "Audio coming soon" tag. */
   const playlistTracks = [
     { title: 'Episode 12: Building High-Performing Teams from Day One', src: '' },
     { title: 'Episode 11: The Real Cost of a Bad Hire', src: '' },
@@ -170,18 +152,19 @@ document.addEventListener('DOMContentLoaded', () => {
     { title: 'Episode 07: Onboarding Without the Overwhelm', src: '' },
   ];
 
-  const playlistContainer = document.getElementById('playlist-cards');
+  const playlist = document.getElementById('playlist-cards');
 
-  if (playlistContainer) {
-    playlistContainer.innerHTML = playlistTracks.map((track, index) => `
+  if (playlist) {
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    playlist.innerHTML = playlistTracks.map((t, i) => `
       <div class="track-card">
-        <span class="track-num">${String(index + 1).padStart(2, '0')}</span>
+        <span class="track-num">${String(i + 1).padStart(2, '0')}</span>
         <div class="track-info">
-          <h4>${track.title}</h4>
-          <audio controls${track.src ? ` src="${track.src}"` : ''}></audio>
+          <h4>${esc(t.title)}</h4>
+          ${t.src
+            ? `<audio controls preload="none" src="${esc(t.src)}"></audio>`
+            : '<span class="track-soon">Audio coming soon</span>'}
         </div>
-      </div>
-    `).join('');
+      </div>`).join('');
   }
-
 });
