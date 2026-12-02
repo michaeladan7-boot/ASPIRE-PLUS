@@ -580,6 +580,7 @@ a {
   color: #fff;
   margin-bottom: 1.4rem;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+  margin-bottom: 20px;
 }
 .hero h1 em {
   font-style: normal;
@@ -1702,24 +1703,43 @@ a.trust-item:hover {
 
 /* ---------- 12b. Rotating hero headline ---------- */
 /* All phrases sit in the same grid cell, so the h1 is always as tall as the longest one (no jumping). */
+/* 12b. Rotating hero headline */
+
 .hero-title {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
 }
+
 .hero-title .phrase {
   grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  white-space: normal;
   opacity: 0;
+  visibility: hidden;
   transform: translateY(26px);
   transition:
     opacity 0.7s var(--ease),
-    transform 0.7s var(--ease);
+    transform 0.7s var(--ease),
+    visibility 0.7s;
 }
-.hero-title .is-active {
+
+.hero-title .phrase.is-active {
   opacity: 1;
-  transform: none;
+  visibility: visible;
+  transform: translateY(0);
 }
-.hero-title .is-leaving {
+
+.hero-title .phrase.is-leaving {
   opacity: 0;
+  visibility: hidden;
   transform: translateY(-26px);
+}
+
+.hero-title em {
+  font-style: normal;
+  color: var(--cta-bg);
 }
 
 /* ---------- 12c. Client logo wall ---------- */
