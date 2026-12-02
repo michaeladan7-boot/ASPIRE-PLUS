@@ -27,7 +27,7 @@
     <nav class="nav-links" id="nav-links" aria-label="Main">
       <a href="index.html">Home</a>
       <div class="nav-dropdown">
-        <button class="dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">Services <svg class="caret" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 3.5 3.5 3.5 3.5-3.5"/></svg></button>
+        <button class="dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">Services <svg class="dropdown-arrow" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 3.5 3.5 3.5 3.5-3.5"/></svg></button>
         <div class="dropdown-menu">
           <a href="consulting.html">HR Consulting</a>
           <a href="bpo.html">HR BPO</a>
@@ -40,65 +40,65 @@
     </nav>
 
     <div class="header-actions">
-      <a href="contact.html" class="btn-explore"><svg class="svgIcon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm50.7-186.9L162.4 380.6c-19.4 7.5-38.5-11.6-31-31l55.5-144.3c3.3-8.5 9.9-15.1 18.4-18.4l144.3-55.5c19.4-7.5 38.5 11.6 31 31L325.1 306.7c-3.2 8.5-9.9 15.1-18.4 18.4zM288 256a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg><span class="label">Contact Us</span></a>
+      <a href="contact.html" class="button-explore"><svg class="icon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm50.7-186.9L162.4 380.6c-19.4 7.5-38.5-11.6-31-31l55.5-144.3c3.3-8.5 9.9-15.1 18.4-18.4l144.3-55.5c19.4-7.5 38.5 11.6 31 31L325.1 306.7c-3.2 8.5-9.9 15.1-18.4 18.4zM288 256a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg><span class="label">Contact Us</span></a>
       <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
-<section class="pod-hero">
+<section class="podcast-hero" id="podcast-hero">
   <div class="floating-mic mic-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg></div>
   <div class="floating-mic mic-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg></div>
   <div class="floating-mic mic-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg></div>
-  <h1 class="reveal">Podcast Made For You</h1>
-  <p class="reveal">Real conversations on HR strategy, leadership, and workplace culture, from the team at Aspire Plus.</p>
-  <a href="#playlist-section" class="btn reveal">See Playlist <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+  <h1 class="fade-in">Podcast Made For You</h1>
+  <p class="fade-in">Real conversations on HR strategy, leadership, and workplace culture, from the team at Aspire Plus.</p>
+  <a href="#playlist-section" class="button fade-in">See Playlist <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
 </section>
 <main id="main">
-  <section class="section section-alt playlist-intro">
-    <div class="wrap split">
-      <div class="intro-media reveal">
+  <section class="section section-alt playlist-intro" id="podcast-intro">
+    <div class="container two-column">
+      <div class="intro-media fade-in">
         <img src="images/podcast-hosts.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Two hosts recording an HR podcast episode in a studio">
       </div>
       <div>
-        <h2 class="reveal">Monday Podcast</h2>
-        <h3 class="reveal">Get The Best Insights</h3>
-        <p class="reveal">Every Monday, the Aspire Plus team sits down with business leaders, HR practitioners and fresh graduates to talk honestly about hiring, leadership, pay and workplace culture in Ghana.</p>
-        <p class="reveal">Short, practical episodes you can play on your commute and put to work the same day.</p>
-        <a href="#new-episodes" class="btn reveal">Browse New Episodes <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <h2 class="fade-in">Monday Podcast</h2>
+        <h3 class="fade-in">Get The Best Insights</h3>
+        <p class="fade-in">Every Monday, the Aspire Plus team sits down with business leaders, HR practitioners and fresh graduates to talk honestly about hiring, leadership, pay and workplace culture in Ghana.</p>
+        <p class="fade-in">Short, practical episodes you can play on your commute and put to work the same day.</p>
+        <a href="#new-episodes" class="button fade-in">Browse New Episodes <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
     </div>
   </section>
 
   <section class="section" id="new-episodes">
-    <div class="wrap">
-      <div class="episodes-head reveal">
+    <div class="container">
+      <div class="episodes-head fade-in">
         <h2>New Episodes</h2>
-        <a href="#playlist-section" class="btn btn-dark">View All Episodes</a>
+        <a href="#playlist-section" class="button button-dark">View All Episodes</a>
       </div>
-      <div class="podcast-station reveal">
-        <div class="grid-container">
-        <article class="grid-card">
-          <span class="ep-tag">Coming soon</span>
+      <div class="podcast-player fade-in">
+        <div class="episode-grid">
+        <article class="episode-card">
+          <span class="episode-tag">Coming soon</span>
           <h3>Episode 12: Building High-Performing Teams from Day One</h3>
           <a class="card-btn" href="#playlist-section">View in playlist</a>
         </article>
-        <article class="grid-card">
-          <span class="ep-tag">Coming soon</span>
+        <article class="episode-card">
+          <span class="episode-tag">Coming soon</span>
           <h3>Episode 11: The Real Cost of a Bad Hire</h3>
           <a class="card-btn" href="#playlist-section">View in playlist</a>
         </article>
-        <article class="grid-card">
-          <span class="ep-tag">Coming soon</span>
+        <article class="episode-card">
+          <span class="episode-tag">Coming soon</span>
           <h3>Episode 10: Coaching Managers Who Avoid Conflict</h3>
           <a class="card-btn" href="#playlist-section">View in playlist</a>
         </article>
-        <article class="grid-card">
-          <span class="ep-tag">Coming soon</span>
+        <article class="episode-card">
+          <span class="episode-tag">Coming soon</span>
           <h3>Episode 09: What Fresh Graduates Wish They Knew</h3>
           <a class="card-btn" href="#playlist-section">View in playlist</a>
         </article>
-        <article class="grid-card">
-          <span class="ep-tag">Coming soon</span>
+        <article class="episode-card">
+          <span class="episode-tag">Coming soon</span>
           <h3>Episode 08: Pay Structures That Retain Talent</h3>
           <a class="card-btn" href="#playlist-section">View in playlist</a>
         </article>
@@ -108,12 +108,12 @@
   </section>
 
   <section class="section section-alt" id="playlist-section">
-    <div class="wrap">
-      <div class="playlist-head reveal">
+    <div class="container">
+      <div class="playlist-head fade-in">
         <h2>Playlist</h2>
         <p>Stream our episodes back to back.</p>
       </div>
-      <div class="playlist-container reveal">
+      <div class="playlist-container fade-in">
         <div class="playlist-cards" id="playlist-cards">
           <!-- Populated by script.js from the playlistTracks array. Add a new episode there. -->
         </div>
@@ -128,10 +128,10 @@
 
 </main>
 <footer class="site-footer">
-  <div class="wrap">
+  <div class="container">
     <div class="footer-grid">
       <div>
-        <a href="index.html" class="foot-logo" aria-label="Aspire Plus home">Aspire<span>Plus</span></a>
+        <a href="index.html" class="footer-logo" aria-label="Aspire Plus home">Aspire<span>Plus</span></a>
         <p>Strategic HR solutions for sustainable business growth, based in Accra, Ghana.</p>
       </div>
       <nav aria-label="Services">
@@ -154,7 +154,7 @@
         <a href="mailto:capacitybuilding@aspire-plus.com">capacitybuilding@aspire-plus.com</a>
       </div>
     </div>
-    <div class="foot-bottom">
+    <div class="footer-bottom">
       <p>&copy; <span id="year">2025</span> Aspire Plus. All Rights Reserved.</p>
       <p>Accra, Ghana</p>
     </div>

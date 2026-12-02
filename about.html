@@ -27,7 +27,7 @@
     <nav class="nav-links" id="nav-links" aria-label="Main">
       <a href="index.html">Home</a>
       <div class="nav-dropdown">
-        <button class="dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">Services <svg class="caret" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 3.5 3.5 3.5 3.5-3.5"/></svg></button>
+        <button class="dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">Services <svg class="dropdown-arrow" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 3.5 3.5 3.5 3.5-3.5"/></svg></button>
         <div class="dropdown-menu">
           <a href="consulting.html">HR Consulting</a>
           <a href="bpo.html">HR BPO</a>
@@ -40,23 +40,23 @@
     </nav>
 
     <div class="header-actions">
-      <a href="contact.html" class="btn-explore"><svg class="svgIcon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm50.7-186.9L162.4 380.6c-19.4 7.5-38.5-11.6-31-31l55.5-144.3c3.3-8.5 9.9-15.1 18.4-18.4l144.3-55.5c19.4-7.5 38.5 11.6 31 31L325.1 306.7c-3.2 8.5-9.9 15.1-18.4 18.4zM288 256a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg><span class="label">Contact Us</span></a>
+      <a href="contact.html" class="button-explore"><svg class="icon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm50.7-186.9L162.4 380.6c-19.4 7.5-38.5-11.6-31-31l55.5-144.3c3.3-8.5 9.9-15.1 18.4-18.4l144.3-55.5c19.4-7.5 38.5 11.6 31 31L325.1 306.7c-3.2 8.5-9.9 15.1-18.4 18.4zM288 256a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg><span class="label">Contact Us</span></a>
       <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
-<section class="page-hero hero-about">
-  <div class="wrap">
-    <ol class="breadcrumb reveal"><li><a href="index.html">Home</a></li><li>About Us</li></ol>
-    <p class="eyebrow reveal">Who We Are</p>
-    <h1 class="reveal">About Us</h1>
-    <p class="lead reveal">A premier, full-service HR consultancy based in Accra, Ghana, and your dedicated human capital partner.</p>
+<section class="page-hero hero-about" id="about-hero">
+  <div class="container">
+    <ol class="breadcrumb fade-in"><li><a href="index.html">Home</a></li><li>About Us</li></ol>
+    <p class="eyebrow fade-in">Who We Are</p>
+    <h1 class="fade-in">About Us</h1>
+    <p class="lead fade-in">A premier, full-service HR consultancy based in Accra, Ghana, and your dedicated human capital partner.</p>
   </div>
 </section>
 <main id="main">
-  <section class="section">
-    <div class="wrap split">
-      <div class="split-media reveal">
+  <section class="section" id="our-team">
+    <div class="container two-column">
+      <div class="split-media fade-in">
         <span class="accent-strip" aria-hidden="true"></span>
         <img src="images/service-bpo.jpg" alt="Aspire Plus HR consultant reviewing a client strategy" width="667" height="1000" loading="lazy" decoding="async">
         <div class="glass-stat">
@@ -66,57 +66,57 @@
         </div>
       </div>
       <div>
-        <p class="eyebrow reveal">About Aspire Plus</p>
-        <h2 class="reveal">Your dedicated human capital partners</h2>
-        <p class="reveal">Founded on the principle that people are an organization's ultimate competitive asset, Aspire Plus is a premier, full-service HR consultancy firm based in Accra, Ghana. We specialize in transforming how organizations attract, develop, and retain elite talent.</p>
-        <p class="reveal">We serve companies across multiple sectors, transforming chaotic operational gaps into slick, high-performing corporate systems whether you're an ambitious startup needing solid HR foundations, or an enterprise looking to outsource everyday operations.</p>
+        <p class="eyebrow fade-in">About Aspire Plus</p>
+        <h2 class="fade-in">Your dedicated human capital partners</h2>
+        <p class="fade-in">Founded on the principle that people are an organization's ultimate competitive asset, Aspire Plus is a premier, full-service HR consultancy firm based in Accra, Ghana. We specialize in transforming how organizations attract, develop, and retain elite talent.</p>
+        <p class="fade-in">We serve companies across multiple sectors, transforming chaotic operational gaps into slick, high-performing corporate systems whether you're an ambitious startup needing solid HR foundations, or an enterprise looking to outsource everyday operations.</p>
       </div>
     </div>
   </section>
 
-  <section class="section section-alt">
-    <div class="wrap">
-      <div class="section-head center reveal"><p class="eyebrow">What We Stand For</p><h2>Our Core Values</h2></div>
+  <section class="section section-alt" id="values">
+    <div class="container">
+      <div class="section-head center fade-in"><p class="eyebrow">What We Stand For</p><h2>Our Core Values</h2></div>
       <div class="grid grid-3">
-        <div class="card reveal"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Integrity</h3><p>Uncompromising ethical transparency in every corporate relationship and data pool we manage.</p></div>
-        <div class="card card-2 reveal"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></span><h3>Excellence</h3><p>Delivering measurable, data-driven results that consistently outpace baseline expectations.</p></div>
-        <div class="card reveal"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>Collaboration</h3><p>We operate as a seamless extension of your internal management team, not an outside vendor.</p></div>
+        <div class="card fade-in"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Integrity</h3><p>Uncompromising ethical transparency in every corporate relationship and data pool we manage.</p></div>
+        <div class="card card-secondary fade-in"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></span><h3>Excellence</h3><p>Delivering measurable, data-driven results that consistently outpace baseline expectations.</p></div>
+        <div class="card fade-in"><span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>Collaboration</h3><p>We operate as a seamless extension of your internal management team, not an outside vendor.</p></div>
       </div>
     </div>
   </section>
-  <section class="section">
-    <div class="wrap">
-      <div class="cta-band reveal">
+  <section class="section" id="careers">
+    <div class="container">
+      <div class="cta-band fade-in">
         <div>
           <h3>Want to work with us?</h3>
           <p>Tell us about your organization and we will show you where we can help.</p>
         </div>
-        <a href="contact.html" class="btn">Start a Conversation <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="contact.html" class="button">Start a Conversation <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
     </div>
-  </section>  <section class="section section-alt">
-    <div class="wrap">
-      <div class="section-head reveal"><p class="eyebrow">Explore more</p><h2>Other ways we can help</h2></div>
+  </section>  <section class="section section-alt" id="other-services">
+    <div class="container">
+      <div class="section-head fade-in"><p class="eyebrow">Explore more</p><h2>Other ways we can help</h2></div>
       <div class="more-links">
-        <a class="card more-link reveal" href="consulting.html">
+        <a class="card more-link fade-in" href="consulting.html">
           <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
           <div><h3>HR Consulting</h3><p>Strategy, performance, rewards and change management.</p></div>
-          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <span class="link-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
         </a>
-        <a class="card more-link reveal" href="bpo.html">
+        <a class="card more-link fade-in" href="bpo.html">
           <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
           <div><h3>HR BPO</h3><p>Outsource daily HR operations to an expert team.</p></div>
-          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          <span class="link-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
         </a>
       </div>
     </div>
   </section>
 </main>
 <footer class="site-footer">
-  <div class="wrap">
+  <div class="container">
     <div class="footer-grid">
       <div>
-        <a href="index.html" class="foot-logo" aria-label="Aspire Plus home">Aspire<span>Plus</span></a>
+        <a href="index.html" class="footer-logo" aria-label="Aspire Plus home">Aspire<span>Plus</span></a>
         <p>Strategic HR solutions for sustainable business growth, based in Accra, Ghana.</p>
       </div>
       <nav aria-label="Services">
@@ -139,7 +139,7 @@
         <a href="mailto:capacitybuilding@aspire-plus.com">capacitybuilding@aspire-plus.com</a>
       </div>
     </div>
-    <div class="foot-bottom">
+    <div class="footer-bottom">
       <p>&copy; <span id="year">2025</span> Aspire Plus. All Rights Reserved.</p>
       <p>Accra, Ghana</p>
     </div>
